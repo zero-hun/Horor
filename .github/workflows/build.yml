@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract ZIP
+        run: unzip -o horor-malam-26.3-src.zip
       - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
@@ -20,10 +22,11 @@ jobs:
         with:
           gradle-version: '9.9.2'
       - name: Build Mod JAR
+        working-directory: horor-malam-26.3
         run: gradle build
       - name: Upload Mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: horor_malam-26.3-mod
-          path: build/libs/*.jar
+          path: horor-malam-26.3/build/libs/*.jar
           
